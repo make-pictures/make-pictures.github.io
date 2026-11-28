@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Smart Music Bed — make.pictures Remotion Element</title>
+    <meta name="description" content="Broadcast-grade background music bed with lookahead sidechain auto-ducking under voiceover segments." />
+    <meta property="og:site_name" content="make.pictures" />
+    <meta property="og:title" content="Smart Music Bed" />
+    <meta property="og:description" content="Broadcast-grade background music bed with lookahead sidechain auto-ducking under voiceover segments." />
+    <link rel="alternate" type="application/vnd.remotion.element+json" href="https://make.pictures/elements/smart-music-bed.json" />
+    <script type="application/vnd.remotion.element+json">{"type":"remotion-element","version":1,"element":{"assets":[],"dependencies":[{"name":"@make-pictures/remotion","version":"3.0.0"},{"name":"@remotion/media-utils","version":null}],"dimensions":null,"displayName":"Smart Music Bed","initialProps":{"src":"audio/score.mp3","baseVolume":0.26,"duckedVolume":0.085,"fadeInFrames":30,"fadeOutFrames":90},"slug":"smart-music-bed","sourceCode":"import React from 'react';\nimport { staticFile } from 'remotion';\nimport { SmartMusicBed } from '@make-pictures/remotion/audio';\n\nexport interface SmartMusicBedElementProps {\n  src?: string;\n  baseVolume?: number;\n  duckedVolume?: number;\n  fadeInFrames?: number;\n  fadeOutFrames?: number;\n}\n\nconst defaultDialogueSegments = [\n  { sceneId: 'scene-1', fromFrame: 42, durationInFrames: 210 },\n];\n\nexport const SmartMusicBedElement: React.FC\u003cSmartMusicBedElementProps\u003e = ({\n  src = 'audio/score.mp3',\n  baseVolume = 0.26,\n  duckedVolume = 0.085,\n  fadeInFrames = 30,\n  fadeOutFrames = 90,\n}) =\u003e {\n  const resolvedSrc =\n    src.startsWith('http://') || src.startsWith('https://') || src.startsWith('data:')\n      ? src\n      : staticFile(src);\n\n  return (\n    \u003cSmartMusicBed\n      src={resolvedSrc}\n      dialogueSegments={defaultDialogueSegments}\n      baseVolume={baseVolume}\n      duckedVolume={duckedVolume}\n      fadeInFrames={fadeInFrames}\n      fadeOutFrames={fadeOutFrames}\n    /\u003e\n  );\n};\n","durationInFrames":360,"installationMode":"wrapped"},"durationInFrames":360}</script>
+  </head>
+  <body>
+    <main>
+      <h1>Smart Music Bed</h1>
+      <p>Broadcast-grade background music bed with lookahead sidechain auto-ducking under voiceover segments.</p>
+      <p>Install directly into any Remotion project:</p>
+      <pre><code>npx remotion elements use https://make.pictures/elements/smart-music-bed</code></pre>
+    </main>
+  </body>
+</html>

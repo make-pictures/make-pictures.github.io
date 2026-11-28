@@ -1,0 +1,104 @@
+{
+  "schemaVersion": 1,
+  "siteName": "make.pictures",
+  "baseUrl": "https://make.pictures/elements",
+  "mimeType": "application/vnd.remotion.element+json",
+  "count": 7,
+  "elements": [
+    {
+      "slug": "editorial-media-card",
+      "displayName": "Editorial Media Card",
+      "description": "Archival editorial media plate with Ken Burns motion, die-cut mounts, and painterly fallback artwork.",
+      "category": "editorial",
+      "space": "2d",
+      "dimensions": {
+        "width": 1920,
+        "height": 1080
+      },
+      "durationInFrames": 300,
+      "url": "https://make.pictures/elements/editorial-media-card",
+      "jsonUrl": "https://make.pictures/elements/editorial-media-card.json"
+    },
+    {
+      "slug": "floating-editorial-display",
+      "displayName": "Floating Editorial Display",
+      "description": "Frameless editorial typography overlay with Clean Frame 0 spring motion and 9:16 Golden Safe Box support.",
+      "category": "editorial",
+      "space": "2d",
+      "dimensions": {
+        "width": 1920,
+        "height": 1080
+      },
+      "durationInFrames": 270,
+      "url": "https://make.pictures/elements/floating-editorial-display",
+      "jsonUrl": "https://make.pictures/elements/floating-editorial-display.json"
+    },
+    {
+      "slug": "animated-bar-race",
+      "displayName": "Animated Bar Race",
+      "description": "Deterministic 60 FPS ranked bar chart with smooth cosine-kernel rank overtaking and editorial scale gridlines.",
+      "category": "data",
+      "space": "2d",
+      "dimensions": {
+        "width": 1920,
+        "height": 1080
+      },
+      "durationInFrames": 300,
+      "url": "https://make.pictures/elements/animated-bar-race",
+      "jsonUrl": "https://make.pictures/elements/animated-bar-race.json"
+    },
+    {
+      "slug": "product-browser-frame",
+      "displayName": "Product Browser Frame",
+      "description": "Desktop browser chrome for SaaS screencasts and product walkthroughs with deterministic spring entrance.",
+      "category": "product",
+      "space": "2d",
+      "dimensions": {
+        "width": 1920,
+        "height": 1080
+      },
+      "durationInFrames": 300,
+      "url": "https://make.pictures/elements/product-browser-frame",
+      "jsonUrl": "https://make.pictures/elements/product-browser-frame.json"
+    },
+    {
+      "slug": "motion-diagram-stage",
+      "displayName": "Motion Diagram Stage",
+      "description": "2D camera-directed architecture stage with tactile system nodes and single-source cubic Bezier flow edges.",
+      "category": "diagrams",
+      "space": "2d",
+      "dimensions": {
+        "width": 1920,
+        "height": 1080
+      },
+      "durationInFrames": 300,
+      "url": "https://make.pictures/elements/motion-diagram-stage",
+      "jsonUrl": "https://make.pictures/elements/motion-diagram-stage.json"
+    },
+    {
+      "slug": "paper-cutout-3d",
+      "displayName": "Paper Cutout 3D Stage",
+      "description": "2.5D layered paper-cutout diorama stage with procedural die-cut borders, paper fiber grain, and soft shadows.",
+      "category": "3d",
+      "space": "2.5d",
+      "dimensions": {
+        "width": 1920,
+        "height": 1080
+      },
+      "durationInFrames": 300,
+      "url": "https://make.pictures/elements/paper-cutout-3d",
+      "jsonUrl": "https://make.pictures/elements/paper-cutout-3d.json"
+    },
+    {
+      "slug": "smart-music-bed",
+      "displayName": "Smart Music Bed",
+      "description": "Broadcast-grade background music bed with lookahead sidechain auto-ducking under voiceover segments.",
+      "category": "audio",
+      "space": "audio",
+      "dimensions": null,
+      "durationInFrames": 360,
+      "url": "https://make.pictures/elements/smart-music-bed",
+      "jsonUrl": "https://make.pictures/elements/smart-music-bed.json"
+    }
+  ]
+}

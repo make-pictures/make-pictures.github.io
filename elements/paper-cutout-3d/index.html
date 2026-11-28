@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Paper Cutout 3D Stage — make.pictures Remotion Element</title>
+    <meta name="description" content="2.5D layered paper-cutout diorama stage with procedural die-cut borders, paper fiber grain, and soft shadows." />
+    <meta property="og:site_name" content="make.pictures" />
+    <meta property="og:title" content="Paper Cutout 3D Stage" />
+    <meta property="og:description" content="2.5D layered paper-cutout diorama stage with procedural die-cut borders, paper fiber grain, and soft shadows." />
+    <link rel="alternate" type="application/vnd.remotion.element+json" href="https://make.pictures/elements/paper-cutout-3d.json" />
+    <script type="application/vnd.remotion.element+json">{"type":"remotion-element","version":1,"element":{"assets":[],"dependencies":[{"name":"@make-pictures/remotion","version":"3.0.0"},{"name":"@remotion/three","version":null},{"name":"@react-three/fiber","version":"9.8.2"},{"name":"three","version":"0.187.0"}],"dimensions":{"width":1920,"height":1080},"displayName":"Paper Cutout 3D Stage","initialProps":{"styleId":"tactile-craft","headline":"Tactile Paper World"},"slug":"paper-cutout-3d","sourceCode":"import React, { useCallback } from 'react';\nimport { ThreeCanvas } from '@remotion/three';\nimport { spring, useCurrentFrame, useVideoConfig } from 'remotion';\nimport { StyleProvider } from '@make-pictures/remotion/style';\nimport {\n  DioramaStage3D,\n  PaperCameraRig3D,\n  PaperCutout3D,\n  PaperStageLighting3D,\n  PopUpHinge3D,\n} from '@make-pictures/remotion/kits/paper-diorama-3d';\n\nexport interface PaperCutout3DElementProps {\n  styleId?: string;\n  headline?: string;\n}\n\nexport const PaperCutout3DElement: React.FC\u003cPaperCutout3DElementProps\u003e = ({\n  styleId = 'tactile-craft',\n  headline = 'Tactile Paper World',\n}) =\u003e {\n  const frame = useCurrentFrame();\n  const { fps, width, height } = useVideoConfig();\n  const foldProgress =\n    frame \u003c= 0\n      ? 0\n      : spring({\n          frame: frame - 2,\n          fps,\n          config: { damping: 200, stiffness: 120, mass: 1 },\n        });\n\n  const drawArch = useCallback((ctx: CanvasRenderingContext2D, w: number, h: number) =\u003e {\n    ctx.fillStyle = '#EA580C';\n    ctx.beginPath();\n    ctx.roundRect(w * 0.16, h * 0.18, w * 0.68, h * 0.72, 36);\n    ctx.fill();\n    ctx.fillStyle = '#FFFDF7';\n    ctx.beginPath();\n    ctx.arc(w * 0.5, h * 0.44, w * 0.15, 0, Math.PI * 2);\n    ctx.fill();\n    ctx.fillStyle = '#1F2937';\n    ctx.font = '700 34px sans-serif';\n    ctx.textAlign = 'center';\n    ctx.fillText(headline, w * 0.5, h * 0.76);\n  }, [headline]);\n\n  return (\n    \u003cStyleProvider style={styleId} renderBackdrop\u003e\n      \u003cThreeCanvas width={width} height={height} shadows\u003e\n        \u003cPaperCameraRig3D cameraPos={[0, 3.6, 8.8]} lookAt={[0, 1.3, 0]} fov={34} /\u003e\n        \u003cPaperStageLighting3D preset=\"daylight\" /\u003e\n        \u003cDioramaStage3D variant=\"minimal-plinth\" surfacePattern=\"spotlight\"\u003e\n          \u003cPopUpHinge3D foldProgress={foldProgress} position={[0, 0.02, 0]}\u003e\n            \u003cPaperCutout3D\n              cacheKey=\"flagship-paper-arch\"\n              cacheDeps={[headline]}\n              width={4.6}\n              height={3.6}\n              draw={drawArch}\n            /\u003e\n          \u003c/PopUpHinge3D\u003e\n        \u003c/DioramaStage3D\u003e\n      \u003c/ThreeCanvas\u003e\n    \u003c/StyleProvider\u003e\n  );\n};\n","durationInFrames":300,"installationMode":"wrapped"},"durationInFrames":300}</script>
+  </head>
+  <body>
+    <main>
+      <h1>Paper Cutout 3D Stage</h1>
+      <p>2.5D layered paper-cutout diorama stage with procedural die-cut borders, paper fiber grain, and soft shadows.</p>
+      <p>Install directly into any Remotion project:</p>
+      <pre><code>npx remotion elements use https://make.pictures/elements/paper-cutout-3d</code></pre>
+    </main>
+  </body>
+</html>

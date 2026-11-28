@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Product Browser Frame — make.pictures Remotion Element</title>
+    <meta name="description" content="Desktop browser chrome for SaaS screencasts and product walkthroughs with deterministic spring entrance." />
+    <meta property="og:site_name" content="make.pictures" />
+    <meta property="og:title" content="Product Browser Frame" />
+    <meta property="og:description" content="Desktop browser chrome for SaaS screencasts and product walkthroughs with deterministic spring entrance." />
+    <link rel="alternate" type="application/vnd.remotion.element+json" href="https://make.pictures/elements/product-browser-frame.json" />
+    <script type="application/vnd.remotion.element+json">{"type":"remotion-element","version":1,"element":{"assets":[],"dependencies":[{"name":"@make-pictures/remotion","version":"3.0.0"},{"name":"@remotion/google-fonts","version":null}],"dimensions":{"width":1920,"height":1080},"displayName":"Product Browser Frame","initialProps":{"styleId":"glass-studio","url":"app.make.pictures/studio","title":"Workspace Preview"},"slug":"product-browser-frame","sourceCode":"import React from 'react';\nimport { AbsoluteFill } from 'remotion';\nimport { StyleProvider } from '@make-pictures/remotion/style';\nimport { BrowserFrame } from '@make-pictures/remotion/kits/product-frames';\n\nexport interface ProductBrowserFrameElementProps {\n  styleId?: string;\n  url?: string;\n  title?: string;\n  videoSrc?: string;\n  imageSrc?: string;\n}\n\nexport const ProductBrowserFrameElement: React.FC\u003cProductBrowserFrameElementProps\u003e = ({\n  styleId = 'glass-studio',\n  url = 'app.make.pictures/studio',\n  title = 'Workspace Preview',\n  videoSrc,\n  imageSrc,\n}) =\u003e {\n  return (\n    \u003cStyleProvider style={styleId} renderBackdrop\u003e\n      \u003cAbsoluteFill\n        style={{\n          display: 'flex',\n          alignItems: 'center',\n          justifyContent: 'center',\n          padding: 64,\n          boxSizing: 'border-box',\n        }}\n      \u003e\n        \u003cBrowserFrame\n          url={url}\n          title={title}\n          videoSrc={videoSrc}\n          imageSrc={imageSrc}\n          variant=\"macos\"\n          width={1420}\n          enterFrame={2}\n        \u003e\n          {!videoSrc \u0026\u0026 !imageSrc ? (\n            \u003cdiv\n              style={{\n                width: '100%',\n                height: '100%',\n                display: 'flex',\n                flexDirection: 'column',\n                alignItems: 'center',\n                justifyContent: 'center',\n                gap: 16,\n                padding: 48,\n                boxSizing: 'border-box',\n                textAlign: 'center',\n              }}\n            \u003e\n              \u003cdiv style={{ fontSize: 40, fontWeight: 700 }}\u003e\n                Drop your product screencast here\n              \u003c/div\u003e\n              \u003cdiv style={{ fontSize: 22, opacity: 0.72 }}\u003e\n                Pass videoSrc or imageSrc to render inside the animated browser stage.\n              \u003c/div\u003e\n            \u003c/div\u003e\n          ) : null}\n        \u003c/BrowserFrame\u003e\n      \u003c/AbsoluteFill\u003e\n    \u003c/StyleProvider\u003e\n  );\n};\n","durationInFrames":300,"installationMode":"wrapped"},"durationInFrames":300}</script>
+  </head>
+  <body>
+    <main>
+      <h1>Product Browser Frame</h1>
+      <p>Desktop browser chrome for SaaS screencasts and product walkthroughs with deterministic spring entrance.</p>
+      <p>Install directly into any Remotion project:</p>
+      <pre><code>npx remotion elements use https://make.pictures/elements/product-browser-frame</code></pre>
+    </main>
+  </body>
+</html>

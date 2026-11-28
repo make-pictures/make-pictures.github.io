@@ -1,0 +1,32 @@
+{
+  "type": "remotion-element",
+  "version": 1,
+  "element": {
+    "assets": [],
+    "dependencies": [
+      {
+        "name": "@make-pictures/remotion",
+        "version": "3.0.0"
+      },
+      {
+        "name": "@remotion/google-fonts",
+        "version": null
+      }
+    ],
+    "dimensions": {
+      "width": 1920,
+      "height": 1080
+    },
+    "displayName": "Animated Bar Race",
+    "initialProps": {
+      "styleId": "minimal-product",
+      "title": "Quarterly Adoption Momentum",
+      "subtitle": "Normalized engagement score across creative workflows"
+    },
+    "slug": "animated-bar-race",
+    "sourceCode": "import React from 'react';\nimport { AbsoluteFill } from 'remotion';\nimport { StyleProvider } from '@make-pictures/remotion/style';\nimport { AnimatedBarRace } from '@make-pictures/remotion/kits/data-storytelling';\n\nexport interface AnimatedBarRaceElementProps {\n  styleId?: string;\n  title?: string;\n  subtitle?: string;\n}\n\nconst sampleItems = [\n  {\n    id: 'editorial',\n    label: 'Editorial Essays',\n    value: 94,\n    keyframes: [\n      { frame: 10, value: 52 },\n      { frame: 140, value: 84 },\n      { frame: 240, value: 94 },\n    ],\n  },\n  {\n    id: 'product',\n    label: 'Product Launches',\n    value: 86,\n    keyframes: [\n      { frame: 10, value: 68 },\n      { frame: 140, value: 78 },\n      { frame: 240, value: 86 },\n    ],\n  },\n  {\n    id: 'diagrams',\n    label: 'System Diagrams',\n    value: 79,\n    keyframes: [\n      { frame: 10, value: 44 },\n      { frame: 140, value: 69 },\n      { frame: 240, value: 79 },\n    ],\n  },\n  {\n    id: 'diorama',\n    label: 'Paper Dioramas',\n    value: 64,\n    keyframes: [\n      { frame: 10, value: 38 },\n      { frame: 140, value: 55 },\n      { frame: 240, value: 64 },\n    ],\n  },\n];\n\nexport const AnimatedBarRaceElement: React.FC<AnimatedBarRaceElementProps> = ({\n  styleId = 'minimal-product',\n  title = 'Quarterly Adoption Momentum',\n  subtitle = 'Normalized engagement score across creative workflows',\n}) => {\n  return (\n    <StyleProvider style={styleId} renderBackdrop>\n      <AbsoluteFill\n        style={{\n          display: 'flex',\n          alignItems: 'center',\n          justifyContent: 'center',\n          padding: 72,\n          boxSizing: 'border-box',\n        }}\n      >\n        <AnimatedBarRace\n          title={title}\n          subtitle={subtitle}\n          items={sampleItems}\n          valueSuffix=\"%\"\n          startFrame={2}\n        />\n      </AbsoluteFill>\n    </StyleProvider>\n  );\n};\n",
+    "durationInFrames": 300,
+    "installationMode": "wrapped"
+  },
+  "durationInFrames": 300
+}

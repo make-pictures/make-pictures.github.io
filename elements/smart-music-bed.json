@@ -1,0 +1,31 @@
+{
+  "type": "remotion-element",
+  "version": 1,
+  "element": {
+    "assets": [],
+    "dependencies": [
+      {
+        "name": "@make-pictures/remotion",
+        "version": "3.0.0"
+      },
+      {
+        "name": "@remotion/media-utils",
+        "version": null
+      }
+    ],
+    "dimensions": null,
+    "displayName": "Smart Music Bed",
+    "initialProps": {
+      "src": "audio/score.mp3",
+      "baseVolume": 0.26,
+      "duckedVolume": 0.085,
+      "fadeInFrames": 30,
+      "fadeOutFrames": 90
+    },
+    "slug": "smart-music-bed",
+    "sourceCode": "import React from 'react';\nimport { staticFile } from 'remotion';\nimport { SmartMusicBed } from '@make-pictures/remotion/audio';\n\nexport interface SmartMusicBedElementProps {\n  src?: string;\n  baseVolume?: number;\n  duckedVolume?: number;\n  fadeInFrames?: number;\n  fadeOutFrames?: number;\n}\n\nconst defaultDialogueSegments = [\n  { sceneId: 'scene-1', fromFrame: 42, durationInFrames: 210 },\n];\n\nexport const SmartMusicBedElement: React.FC<SmartMusicBedElementProps> = ({\n  src = 'audio/score.mp3',\n  baseVolume = 0.26,\n  duckedVolume = 0.085,\n  fadeInFrames = 30,\n  fadeOutFrames = 90,\n}) => {\n  const resolvedSrc =\n    src.startsWith('http://') || src.startsWith('https://') || src.startsWith('data:')\n      ? src\n      : staticFile(src);\n\n  return (\n    <SmartMusicBed\n      src={resolvedSrc}\n      dialogueSegments={defaultDialogueSegments}\n      baseVolume={baseVolume}\n      duckedVolume={duckedVolume}\n      fadeInFrames={fadeInFrames}\n      fadeOutFrames={fadeOutFrames}\n    />\n  );\n};\n",
+    "durationInFrames": 360,
+    "installationMode": "wrapped"
+  },
+  "durationInFrames": 360
+}

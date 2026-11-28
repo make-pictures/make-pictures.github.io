@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Motion Diagram Stage — make.pictures Remotion Element</title>
+    <meta name="description" content="2D camera-directed architecture stage with tactile system nodes and single-source cubic Bezier flow edges." />
+    <meta property="og:site_name" content="make.pictures" />
+    <meta property="og:title" content="Motion Diagram Stage" />
+    <meta property="og:description" content="2D camera-directed architecture stage with tactile system nodes and single-source cubic Bezier flow edges." />
+    <link rel="alternate" type="application/vnd.remotion.element+json" href="https://make.pictures/elements/motion-diagram-stage.json" />
+    <script type="application/vnd.remotion.element+json">{"type":"remotion-element","version":1,"element":{"assets":[],"dependencies":[{"name":"@make-pictures/remotion","version":"3.0.0"},{"name":"@remotion/google-fonts","version":null}],"dimensions":{"width":1920,"height":1080},"displayName":"Motion Diagram Stage","initialProps":{"styleId":"cyber-telemetry","sourceTitle":"Script \u0026 Voiceover","targetTitle":"Mastered Video"},"slug":"motion-diagram-stage","sourceCode":"import React from 'react';\nimport { StyleProvider } from '@make-pictures/remotion/style';\nimport {\n  DataFlowEdge,\n  MotionDiagramStage2D,\n  SystemNode,\n} from '@make-pictures/remotion/kits/motion-diagrams-2d';\n\nexport interface MotionDiagramStageElementProps {\n  styleId?: string;\n  sourceTitle?: string;\n  targetTitle?: string;\n}\n\nconst nodeGeometry = {\n  source: { cx: 580, cy: 540, w: 380, h: 210 },\n  target: { cx: 1340, cy: 540, w: 380, h: 210 },\n};\n\nexport const MotionDiagramStageElement: React.FC\u003cMotionDiagramStageElementProps\u003e = ({\n  styleId = 'cyber-telemetry',\n  sourceTitle = 'Script \u0026 Voiceover',\n  targetTitle = 'Mastered Video',\n}) =\u003e {\n  return (\n    \u003cStyleProvider style={styleId} renderBackdrop\u003e\n      \u003cMotionDiagramStage2D\n        nodes={nodeGeometry}\n        shots={[\n          { fromFrame: 0, target: ['source', 'target'], padding: 180 },\n          { fromFrame: 90, target: 'source', padding: 240 },\n          { fromFrame: 180, target: 'target', padding: 240 },\n        ]}\n      \u003e\n        \u003cDataFlowEdge\n          id=\"pipeline-edge\"\n          from={{ x: 770, y: 540 }}\n          to={{ x: 1150, y: 540 }}\n          curveOffsetY={-64}\n          drawStartFrame={12}\n          flowStartFrame={36}\n          flowEndFrame={280}\n          packetCount={1}\n          label=\"Sync \u0026 Mix\"\n        /\u003e\n        \u003cSystemNode\n          id=\"source\"\n          title={sourceTitle}\n          subtitle=\"Structured timing and natural narration cues\"\n          statusText=\"Aligned\"\n          x={580}\n          y={540}\n          width={380}\n          height={210}\n          enterFrame={4}\n          activeRanges={[[80, 175]]}\n        /\u003e\n        \u003cSystemNode\n          id=\"target\"\n          title={targetTitle}\n          subtitle=\"Broadcast-ready frames and balanced sound\"\n          statusText=\"Ready\"\n          x={1340}\n          y={540}\n          width={380}\n          height={210}\n          enterFrame={10}\n          activeRanges={[[175, 290]]}\n        /\u003e\n      \u003c/MotionDiagramStage2D\u003e\n    \u003c/StyleProvider\u003e\n  );\n};\n","durationInFrames":300,"installationMode":"wrapped"},"durationInFrames":300}</script>
+  </head>
+  <body>
+    <main>
+      <h1>Motion Diagram Stage</h1>
+      <p>2D camera-directed architecture stage with tactile system nodes and single-source cubic Bezier flow edges.</p>
+      <p>Install directly into any Remotion project:</p>
+      <pre><code>npx remotion elements use https://make.pictures/elements/motion-diagram-stage</code></pre>
+    </main>
+  </body>
+</html>

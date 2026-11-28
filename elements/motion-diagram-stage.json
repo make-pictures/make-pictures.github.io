@@ -1,0 +1,32 @@
+{
+  "type": "remotion-element",
+  "version": 1,
+  "element": {
+    "assets": [],
+    "dependencies": [
+      {
+        "name": "@make-pictures/remotion",
+        "version": "3.0.0"
+      },
+      {
+        "name": "@remotion/google-fonts",
+        "version": null
+      }
+    ],
+    "dimensions": {
+      "width": 1920,
+      "height": 1080
+    },
+    "displayName": "Motion Diagram Stage",
+    "initialProps": {
+      "styleId": "cyber-telemetry",
+      "sourceTitle": "Script & Voiceover",
+      "targetTitle": "Mastered Video"
+    },
+    "slug": "motion-diagram-stage",
+    "sourceCode": "import React from 'react';\nimport { StyleProvider } from '@make-pictures/remotion/style';\nimport {\n  DataFlowEdge,\n  MotionDiagramStage2D,\n  SystemNode,\n} from '@make-pictures/remotion/kits/motion-diagrams-2d';\n\nexport interface MotionDiagramStageElementProps {\n  styleId?: string;\n  sourceTitle?: string;\n  targetTitle?: string;\n}\n\nconst nodeGeometry = {\n  source: { cx: 580, cy: 540, w: 380, h: 210 },\n  target: { cx: 1340, cy: 540, w: 380, h: 210 },\n};\n\nexport const MotionDiagramStageElement: React.FC<MotionDiagramStageElementProps> = ({\n  styleId = 'cyber-telemetry',\n  sourceTitle = 'Script & Voiceover',\n  targetTitle = 'Mastered Video',\n}) => {\n  return (\n    <StyleProvider style={styleId} renderBackdrop>\n      <MotionDiagramStage2D\n        nodes={nodeGeometry}\n        shots={[\n          { fromFrame: 0, target: ['source', 'target'], padding: 180 },\n          { fromFrame: 90, target: 'source', padding: 240 },\n          { fromFrame: 180, target: 'target', padding: 240 },\n        ]}\n      >\n        <DataFlowEdge\n          id=\"pipeline-edge\"\n          from={{ x: 770, y: 540 }}\n          to={{ x: 1150, y: 540 }}\n          curveOffsetY={-64}\n          drawStartFrame={12}\n          flowStartFrame={36}\n          flowEndFrame={280}\n          packetCount={1}\n          label=\"Sync & Mix\"\n        />\n        <SystemNode\n          id=\"source\"\n          title={sourceTitle}\n          subtitle=\"Structured timing and natural narration cues\"\n          statusText=\"Aligned\"\n          x={580}\n          y={540}\n          width={380}\n          height={210}\n          enterFrame={4}\n          activeRanges={[[80, 175]]}\n        />\n        <SystemNode\n          id=\"target\"\n          title={targetTitle}\n          subtitle=\"Broadcast-ready frames and balanced sound\"\n          statusText=\"Ready\"\n          x={1340}\n          y={540}\n          width={380}\n          height={210}\n          enterFrame={10}\n          activeRanges={[[175, 290]]}\n        />\n      </MotionDiagramStage2D>\n    </StyleProvider>\n  );\n};\n",
+    "durationInFrames": 300,
+    "installationMode": "wrapped"
+  },
+  "durationInFrames": 300
+}

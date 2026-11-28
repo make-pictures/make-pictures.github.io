@@ -1,0 +1,32 @@
+{
+  "type": "remotion-element",
+  "version": 1,
+  "element": {
+    "assets": [],
+    "dependencies": [
+      {
+        "name": "@make-pictures/remotion",
+        "version": "3.0.0"
+      },
+      {
+        "name": "@remotion/google-fonts",
+        "version": null
+      }
+    ],
+    "dimensions": {
+      "width": 1920,
+      "height": 1080
+    },
+    "displayName": "Editorial Media Card",
+    "initialProps": {
+      "styleId": "editorial-press",
+      "caption": "First telemetry lock from lunar orbit",
+      "sourceTag": "ARCHIVE 1970"
+    },
+    "slug": "editorial-media-card",
+    "sourceCode": "import React from 'react';\nimport { AbsoluteFill } from 'remotion';\nimport { StyleProvider } from '@make-pictures/remotion/style';\nimport { EditorialMediaCard } from '@make-pictures/remotion/kits/editorial-collage';\n\nexport interface EditorialMediaCardElementProps {\n  styleId?: string;\n  src?: string;\n  caption?: string;\n  sourceTag?: string;\n}\n\nexport const EditorialMediaCardElement: React.FC<EditorialMediaCardElementProps> = ({\n  styleId = 'editorial-press',\n  src,\n  caption = 'First telemetry lock from lunar orbit',\n  sourceTag = 'ARCHIVE 1970',\n}) => {\n  return (\n    <StyleProvider style={styleId} renderBackdrop>\n      <AbsoluteFill\n        style={{\n          padding: 96,\n          display: 'flex',\n          alignItems: 'center',\n          justifyContent: 'center',\n          boxSizing: 'border-box',\n        }}\n      >\n        <div style={{ width: '100%', maxWidth: 980, boxSizing: 'border-box' }}>\n          <EditorialMediaCard\n            src={src}\n            caption={caption}\n            sourceTag={sourceTag}\n            startFrame={2}\n            durationInFrames={280}\n          />\n        </div>\n      </AbsoluteFill>\n    </StyleProvider>\n  );\n};\n",
+    "durationInFrames": 300,
+    "installationMode": "wrapped"
+  },
+  "durationInFrames": 300
+}

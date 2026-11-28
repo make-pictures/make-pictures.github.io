@@ -1,0 +1,33 @@
+{
+  "type": "remotion-element",
+  "version": 1,
+  "element": {
+    "assets": [],
+    "dependencies": [
+      {
+        "name": "@make-pictures/remotion",
+        "version": "3.0.0"
+      },
+      {
+        "name": "@remotion/google-fonts",
+        "version": null
+      }
+    ],
+    "dimensions": {
+      "width": 1920,
+      "height": 1080
+    },
+    "displayName": "Floating Editorial Display",
+    "initialProps": {
+      "styleId": "archival-chronicle",
+      "eyebrow": "CHAPTER I",
+      "headline": "Every frame obeys deterministic physics",
+      "subline": "Frameless typography with zero dark web chrome over live motion stages."
+    },
+    "slug": "floating-editorial-display",
+    "sourceCode": "import React from 'react';\nimport { AbsoluteFill } from 'remotion';\nimport { StyleProvider } from '@make-pictures/remotion/style';\nimport { FloatingEditorialDisplay } from '@make-pictures/remotion/kits/editorial-collage';\n\nexport interface FloatingEditorialDisplayElementProps {\n  styleId?: string;\n  eyebrow?: string;\n  headline?: string;\n  subline?: string;\n  align?: 'left' | 'center' | 'right';\n}\n\nexport const FloatingEditorialDisplayElement: React.FC<FloatingEditorialDisplayElementProps> = ({\n  styleId = 'archival-chronicle',\n  eyebrow = 'CHAPTER I',\n  headline = 'Every frame obeys deterministic physics',\n  subline = 'Frameless typography with zero dark web chrome over live motion stages.',\n  align = 'left',\n}) => {\n  return (\n    <StyleProvider style={styleId} renderBackdrop>\n      <AbsoluteFill>\n        <FloatingEditorialDisplay\n          eyebrow={eyebrow}\n          headline={headline}\n          subline={subline}\n          align={align}\n          position=\"center\"\n          enterFrame={2}\n        />\n      </AbsoluteFill>\n    </StyleProvider>\n  );\n};\n",
+    "durationInFrames": 270,
+    "installationMode": "wrapped"
+  },
+  "durationInFrames": 270
+}

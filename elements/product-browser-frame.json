@@ -1,0 +1,32 @@
+{
+  "type": "remotion-element",
+  "version": 1,
+  "element": {
+    "assets": [],
+    "dependencies": [
+      {
+        "name": "@make-pictures/remotion",
+        "version": "3.0.0"
+      },
+      {
+        "name": "@remotion/google-fonts",
+        "version": null
+      }
+    ],
+    "dimensions": {
+      "width": 1920,
+      "height": 1080
+    },
+    "displayName": "Product Browser Frame",
+    "initialProps": {
+      "styleId": "glass-studio",
+      "url": "app.make.pictures/studio",
+      "title": "Workspace Preview"
+    },
+    "slug": "product-browser-frame",
+    "sourceCode": "import React from 'react';\nimport { AbsoluteFill } from 'remotion';\nimport { StyleProvider } from '@make-pictures/remotion/style';\nimport { BrowserFrame } from '@make-pictures/remotion/kits/product-frames';\n\nexport interface ProductBrowserFrameElementProps {\n  styleId?: string;\n  url?: string;\n  title?: string;\n  videoSrc?: string;\n  imageSrc?: string;\n}\n\nexport const ProductBrowserFrameElement: React.FC<ProductBrowserFrameElementProps> = ({\n  styleId = 'glass-studio',\n  url = 'app.make.pictures/studio',\n  title = 'Workspace Preview',\n  videoSrc,\n  imageSrc,\n}) => {\n  return (\n    <StyleProvider style={styleId} renderBackdrop>\n      <AbsoluteFill\n        style={{\n          display: 'flex',\n          alignItems: 'center',\n          justifyContent: 'center',\n          padding: 64,\n          boxSizing: 'border-box',\n        }}\n      >\n        <BrowserFrame\n          url={url}\n          title={title}\n          videoSrc={videoSrc}\n          imageSrc={imageSrc}\n          variant=\"macos\"\n          width={1420}\n          enterFrame={2}\n        >\n          {!videoSrc && !imageSrc ? (\n            <div\n              style={{\n                width: '100%',\n                height: '100%',\n                display: 'flex',\n                flexDirection: 'column',\n                alignItems: 'center',\n                justifyContent: 'center',\n                gap: 16,\n                padding: 48,\n                boxSizing: 'border-box',\n                textAlign: 'center',\n              }}\n            >\n              <div style={{ fontSize: 40, fontWeight: 700 }}>\n                Drop your product screencast here\n              </div>\n              <div style={{ fontSize: 22, opacity: 0.72 }}>\n                Pass videoSrc or imageSrc to render inside the animated browser stage.\n              </div>\n            </div>\n          ) : null}\n        </BrowserFrame>\n      </AbsoluteFill>\n    </StyleProvider>\n  );\n};\n",
+    "durationInFrames": 300,
+    "installationMode": "wrapped"
+  },
+  "durationInFrames": 300
+}
